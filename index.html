@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Napas Lega</title>
+<meta name="claude:search" content="Aplikasi berhenti merokok berbahasa Indonesia. Berisi tes Fagerström, panduan berhenti total atau bertahap, penghitung hari bebas rokok, dan pencatat keinginan merokok (craving).">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);--bg:#f3f8f8;--card:#fff;--ink:#12333a;--mute:#52696e;--acc:#0b7285;--on:#fff;--line:#cfe0e2;--warn:#a33b2b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1d21;--card:#142a30;--ink:#e6f2f3;--mute:#9db8bd;--acc:#5cc8d7;--on:#06262c;--line:#2a474e;--warn:#ff9d8c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1d21;--card:#142a30;--ink:#e6f2f3;--mute:#9db8bd;--acc:#5cc8d7;--on:#06262c;--line:#2a474e;--warn:#ff9d8c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:16px}h1{margin:0;color:var(--acc)}h2{font-size:1.15rem;margin:0 0 8px}
+nav{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:14px 0}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+input[type=radio]{width:auto;margin-right:8px}
+button{cursor:pointer}button.p,nav button[aria-current=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+nav button{padding:8px 0;font-size:.7rem;line-height:1.5}button{min-height:48px}.sos{font-size:1.25rem;font-weight:700;min-height:72px;margin-bottom:12px}#f label{border:1px solid var(--line);border-radius:8px;padding:12px}summary{padding:10px 0;font-weight:600;cursor:pointer}.raih{opacity:.55}.raih.ya{opacity:1;font-weight:600}
+section,fieldset{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+label{display:block;margin:8px 0 2px}.big{font-size:4.5rem;font-weight:700;color:var(--acc);text-align:center;line-height:1.1}
+.m{color:var(--mute);font-size:.9rem}.w{color:var(--warn)}li{margin-bottom:6px}[hidden]{display:none}
+#bola{width:120px;height:120px;margin:28px auto;border-radius:50%;background:var(--acc);opacity:.7;transform:scale(.6)}#bola.on{animation:napas 10s ease-in-out 6}
+@keyframes napas{40%{transform:scale(1.2)}}
+.big{animation:muncul .6s ease-out}@keyframes muncul{from{transform:scale(.5);opacity:0}}
+section:not([hidden]){animation:naik .3s ease-out}@keyframes naik{from{transform:translateY(8px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.big,section:not([hidden]){animation:none}}
+main{padding-bottom:110px}h1{font-size:1.8rem}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{border:0;border-radius:14px}
+section,fieldset{border-radius:20px;padding:18px}button,input,select{border-radius:14px}
+#beranda section:first-child{background:linear-gradient(160deg,#075e6e,#0b8a7a);color:#fff;border:0}
+#bd{--p:0%;width:170px;height:170px;margin:0 auto 10px;border-radius:50%;display:grid;place-content:center;color:#fff;background:radial-gradient(closest-side,#08697a 80%,transparent 81%),conic-gradient(#ffd166 var(--p),#ffffff40 0)}
+.sos{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important;border-radius:999px}
+.raih{border:1px solid var(--line);border-radius:14px;padding:10px}.raih.ya{border-color:var(--acc);border-width:2px}
+.besar body{font-size:22px}#huruf{width:auto;float:right}
+.merek{display:flex;gap:12px;align-items:center;margin:4px 0 10px}.merek h1{font-size:2.1rem;line-height:1.15;letter-spacing:-.02em}.merek svg{flex:none}
+fieldset{margin-top:14px;min-width:0}legend{float:left;width:100%;padding:0;margin:0 0 12px;font-weight:600;line-height:1.45}#f label{clear:both;display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:14px}#f input[type=radio]{flex:none}summary{line-height:1.45}
+.rk{animation:buang 4s ease-in infinite;transform-origin:110px 30px}@keyframes buang{0%,25%{transform:none;opacity:1}55%{transform:translate(2px,55px) rotate(80deg);opacity:1}65%,100%{transform:translate(2px,80px) rotate(90deg);opacity:0}}
+.ok{animation:sukses 4s ease-out infinite;transform-origin:194px 60px}@keyframes sukses{0%,60%{transform:scale(0)}72%{transform:scale(1.15)}80%,100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.rk,.ok{animation:none}}
+.jam{transform-origin:120px 75px;animation:putar 4s linear infinite}@keyframes putar{to{transform:rotate(360deg)}}
+.k{animation:6s infinite}.k5{animation-name:k5}.k4{animation-name:k4}.k3{animation-name:k3}.k2{animation-name:k2}.k1{animation-name:k1}
+@keyframes k5{15%{opacity:1}20%,95%{opacity:.08}}@keyframes k4{29%{opacity:1}34%,95%{opacity:.08}}@keyframes k3{43%{opacity:1}48%,95%{opacity:.08}}@keyframes k2{57%{opacity:1}62%,95%{opacity:.08}}@keyframes k1{71%{opacity:1}76%,95%{opacity:.08}}
+@media(prefers-reduced-motion:reduce){.jam,.k{animation:none}}
+.e{display:inline-block;font-size:2.4rem;line-height:1.2}.alur{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:.8rem}.alur>div{border:2px solid var(--line);border-radius:14px;padding:8px 2px;animation:sorot 6s infinite}.alur>div:nth-child(2){animation-delay:2s}.alur>div:nth-child(3){animation-delay:4s}.alur .e{display:block}@keyframes sorot{0%,30%{border-color:var(--acc);transform:scale(1.05)}36%,100%{border-color:var(--line);transform:none}}
+.d4{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}.d4 .e{flex:none;width:52px;text-align:center}
+.kunyah{animation:kunyah .8s ease-in-out infinite}@keyframes kunyah{50%{transform:scaleY(.8)}}.putar{animation:balik 3s ease-in-out infinite}@keyframes balik{50%,100%{transform:rotate(180deg)}}.napas{animation:kembang 10s ease-in-out infinite}@keyframes kembang{40%{transform:scale(1.35)}}.minum{animation:teguk 2.5s ease-in-out infinite}@keyframes teguk{50%{transform:rotate(-30deg)}}.jalan{animation:langkah 3s ease-in-out infinite alternate}@keyframes langkah{to{transform:translateX(10px)}}
+@media(prefers-reduced-motion:reduce){.alur>div,.e{animation:none!important}}
+a{color:var(--acc);font-weight:600}
+.sos-k{display:flex;gap:10px;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:999px;padding:10px;margin:10px 0;text-decoration:none}.sos-k span{display:inline-block;font-size:1.8rem;animation:lompat 2s ease-in-out infinite}.sos-k+.sos-k span{animation-delay:1s}@keyframes lompat{15%{transform:translateY(-7px) scale(1.15)}30%{transform:none}}
+@media(prefers-reduced-motion:reduce){.sos-k span{animation:none}}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dua .sos-k{flex-direction:column;gap:4px;border-radius:18px;margin:0;padding:12px 4px;font-size:.8rem;overflow-wrap:anywhere}
+.garis{list-style:none;padding:0;margin:0;position:relative}.garis:before{content:"";position:absolute;left:21px;top:0;bottom:0;width:4px;background:var(--acc);transform-origin:top;animation:tumbuh 2.2s ease-out both}@keyframes tumbuh{from{transform:scaleY(0)}}
+.garis li{display:flex;gap:12px;margin:0 0 16px;position:relative;animation:masuk .5s ease-out both}@keyframes masuk{from{opacity:0;transform:translateX(24px)}}
+.garis span{flex:none;width:46px;height:46px;border-radius:50%;background:var(--card);border:3px solid var(--acc);display:grid;place-content:center;font-size:1.4rem;z-index:1}.garis .ya span{animation:denyut 2s infinite}@keyframes denyut{50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.garis:before,.garis li,.garis .ya span{animation:none}}
+.garis li:not(.ya){filter:grayscale(1)}.garis li:not(.ya) span{border-color:#8a8f91}.garis li{transition:filter .6s}
+.paru{position:relative;width:230px;height:230px;margin:14px auto;display:grid;place-content:center;border-radius:50%;border:3px dashed var(--line)}.paru #bola{position:absolute;inset:25px;width:auto;height:auto;margin:0;opacity:1;background:radial-gradient(circle at 35% 30%,#4fd1c5,#0b7285 70%);box-shadow:0 0 0 12px #0b728533,0 0 40px #4fd1c588}
+#fase{position:relative;color:#fff;font-weight:700;font-size:1.25rem;line-height:1.3;text-shadow:0 1px 4px #00333d;pointer-events:none}#fase[data-h="1"]{color:#ffe08a}
+.kenali details{border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:16px;padding:0 12px;margin:10px 0}.kenali details:nth-of-type(even){border-left-color:#e8912d}.kenali summary{display:flex;align-items:center;gap:10px;list-style:none}.kenali summary::-webkit-details-marker{display:none}.kenali summary:after{content:"＋";margin-left:auto;font-size:1.4rem;transition:transform .3s}.kenali [open] summary:after{transform:rotate(45deg)}.kenali summary span{font-size:1.8rem;animation:goyang 3s ease-in-out infinite}@keyframes goyang{8%{transform:rotate(-14deg) scale(1.15)}16%{transform:rotate(12deg) scale(1.15)}24%{transform:none}}.kenali details[open]>p{animation:naik .4s ease-out}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:2px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0b7285,#4fd1c5);transform-origin:left;animation:isi 2.5s ease-out infinite alternate}@keyframes isi{0%{transform:scaleX(0)}60%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.kenali summary span,.bar i,.kenali details[open]>p{animation:none}}
+#awal,#awal+p{display:none}
+
+body,button,input,select{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}h1,h2,.big{font-weight:800;letter-spacing:-.02em}
+section,fieldset{border:0;box-shadow:0 6px 24px #00262e14;border-radius:24px}
+button{font-weight:600;transition:transform .12s}button:active{transform:scale(.97)}
+#beranda section:first-child{background:radial-gradient(circle at 90% 0,#14b89a,transparent 55%),linear-gradient(150deg,#062f3a,#0a6b66);box-shadow:0 14px 32px #06454a55;text-align:center}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat>span{background:#ffffff1f;border-radius:18px;padding:12px 6px;font-size:.8rem}.stat b{display:block;font-size:1.3rem;overflow-wrap:anywhere}
+.sos{background:linear-gradient(90deg,#c2410c,#e11d48)!important;border:0!important;box-shadow:0 8px 22px #e11d4855}
+nav button{color:var(--mute);background:transparent;font-size:.65rem}nav button[aria-current=true]{background:transparent;color:var(--acc);box-shadow:inset 0 3px 0 var(--acc);border-radius:4px}
+#program section{border:1px solid var(--line)}
+#program input[type=checkbox]{width:auto;min-width:22px;min-height:22px;vertical-align:middle}
+#program .raih{display:flex;align-items:center;gap:10px}
+#program .raih input{flex:none}
+#program .raih.ya{background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+#program .big{font-size:2.7rem}
+#metode details,#edu details{border:1px solid var(--line);border-radius:14px;padding:0 12px;margin:10px 0}
+#metode details>p,#metode details>ul{padding-bottom:8px}
+#tes>section:first-child{border:1px solid var(--line);background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--acc) 7%,var(--card)))}
+#jenisProduk{margin-top:4px;border:2px solid var(--acc);font-weight:600}
+#ftndBox,#psecdBox{scroll-margin-top:14px}
+#ftndBox>section:first-child,#psecdBox>section{border:1px solid var(--line)}
+#psecdBox details[open] summary{color:var(--acc)}
+#v label{font-weight:600;margin-top:14px}
+#v select{margin-bottom:4px}
+#hasil,#hv{border-left:5px solid var(--acc)}
+
+/* Napas Lega: modern responsive refresh */
+:root{--bg:#f1f7f6;--card:#ffffff;--ink:#17383d;--mute:#60777a;--acc:#087f78;--on:#ffffff;--line:#d7e6e3;--warn:#a33b2b;--shadow:0 10px 30px rgba(12,68,66,.08);--mint:#dff5ee;--gold:#ffd166}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1d20;--card:#142b2e;--ink:#e9f4f2;--mute:#a5bfbb;--acc:#54c6b5;--on:#092c2b;--line:#29474a;--mint:#173c38;--shadow:0 10px 30px rgba(0,0,0,.18)}}
+body{font-size:16px;line-height:1.68;letter-spacing:.002em;background:radial-gradient(circle at 100% 0,rgba(20,184,154,.08),transparent 24rem),var(--bg)}
+main{max-width:46rem;padding:18px 16px 112px}
+.merek{padding:10px 4px 6px;gap:14px}.merek svg{filter:drop-shadow(0 6px 10px rgba(8,127,120,.18))}.merek h1{font-size:2rem}.merek .m{font-size:.92rem}
+main>.m{line-height:1.55}
+section,fieldset{border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 14px;background:var(--card);box-shadow:var(--shadow)}
+section h2{font-size:1.18rem;letter-spacing:-.025em;line-height:1.35;margin-bottom:10px}
+p{margin:.65rem 0}li{padding-left:2px}
+button,input,select,textarea{font:inherit;border-radius:14px;min-height:48px}
+button{font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.035)}
+button.p{background:linear-gradient(135deg,#087f78,#13a58e);border-color:transparent;color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f0b949;outline-offset:3px}
+button:active{transform:translateY(1px) scale(.99)}
+#beranda section:first-child{background:radial-gradient(circle at 88% 5%,#24b99c,transparent 45%),linear-gradient(145deg,#063f49,#087f78);border:0;color:#fff;text-align:center;box-shadow:0 16px 36px rgba(6,87,81,.2)}
+#bd{width:174px;height:174px;margin:0 auto 12px;background:radial-gradient(closest-side,#0b6d69 79%,transparent 81%),conic-gradient(#ffd166 var(--p),#ffffff35 0);font-size:3.5rem}
+#bds{font-weight:700;letter-spacing:.02em}#bu{margin:12px 0 0}.stat>span{background:#ffffff20;border:1px solid #ffffff25}
+#sos{min-height:60px;font-size:1.05rem;letter-spacing:.01em}
+nav{display:flex;gap:4px;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-top:1px solid rgba(120,160,155,.25);box-shadow:0 -8px 24px rgba(10,55,53,.08)}
+nav::-webkit-scrollbar{display:none}nav button{flex:0 0 68px;min-width:68px;min-height:54px;padding:5px 3px;font-size:.67rem;line-height:1.25;border:0;border-radius:14px;color:var(--mute);background:transparent;white-space:nowrap;box-shadow:none}nav button svg{width:21px;height:21px}nav button[aria-current=true]{background:var(--mint);color:var(--acc);box-shadow:inset 0 0 0 1px rgba(8,127,120,.12)}
+summary{padding:13px 2px;font-weight:700;color:var(--ink)}details[open]>summary{color:var(--acc)}details p,details ul,details ol{padding-bottom:5px}
+#edu details{background:linear-gradient(120deg,var(--card),color-mix(in srgb,var(--mint) 38%,var(--card)));border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:11px 0}
+#edu details summary{display:flex;align-items:center;gap:10px}#edu details summary:after{content:'＋';margin-left:auto;color:var(--acc);font-size:1.25rem}#edu details[open] summary:after{content:'−'}
+#f fieldset{padding:16px;border-radius:18px}#f label{background:var(--bg);border:1px solid var(--line);border-radius:13px;margin:8px 0;padding:12px;display:flex;align-items:center;gap:10px}#f input[type=radio]{width:20px;height:20px;min-height:20px;accent-color:var(--acc)}
+#v select{background:var(--bg)}#hasil,#hv{border-left:5px solid var(--acc);background:linear-gradient(120deg,var(--mint),var(--card))}
+#program>section:first-child{background:linear-gradient(145deg,#06444a,#087f78);color:#fff;border:0}#program>section:first-child .m{color:#e0f4f0}#hariProgram{font-size:2.8rem;color:#fff}#daftarProgram section{box-shadow:none;border-radius:16px;padding:15px}#daftarProgram .raih{display:flex;gap:10px;align-items:center;background:var(--bg)}#daftarProgram input[type=checkbox]{accent-color:var(--acc);width:22px;height:22px;min-height:22px}
+.garis:before{background:linear-gradient(var(--acc),#a8ddd0)}.garis span{box-shadow:0 4px 12px rgba(8,127,120,.1)}
+#fase{font-size:1.05rem}#bola{box-shadow:0 0 0 12px rgba(8,127,120,.08)}
+#huruf{width:auto;min-width:48px;float:right;border-radius:999px;background:var(--card);font-weight:800}
+@keyframes softRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+section:not([hidden]){animation:softRise .32s ease-out both}
+
+#daftarProgram .task30{border:1px solid var(--line);border-radius:15px;padding:0 13px;margin:9px 0;background:var(--card)}
+#daftarProgram .task30 summary{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.92rem}
+#daftarProgram .taskState{font-size:.72rem;color:var(--mute);font-weight:600;white-space:nowrap}
+#daftarProgram .taskCheck{display:flex;align-items:center;gap:9px;padding:8px 0 12px;font-weight:650}
+#daftarProgram .taskCheck input{width:21px;height:21px;min-height:21px;accent-color:var(--acc)}
+#daftarProgram .task30[open]{border-color:var(--acc);box-shadow:0 5px 16px rgba(8,127,120,.07)}
+@media(min-width:700px){main{padding-top:26px}.merek h1{font-size:2.25rem}nav{justify-content:center}nav button{flex-basis:88px;min-width:88px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+:root:not([data-theme=dark]){--line:#e3eeee}
+body{background:radial-gradient(1200px 400px at 50% -100px,#14b89a2e,transparent),var(--bg)}
+.merek{clear:both;background:linear-gradient(135deg,#064e5c,#0b8a7a);color:#fff;padding:16px;border-radius:24px;box-shadow:0 12px 28px #06454a40}.merek h1,.merek .m{color:#fff}.merek svg{filter:drop-shadow(0 0 8px #fff6)}
+nav{grid-template-columns:repeat(7,1fr)!important;backdrop-filter:blur(10px)}
+details{border-radius:16px}
+.siklus{display:grid;grid-template-columns:1fr 1fr;gap:10px}.siklus>div{border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center;font-size:.8rem;animation:aktif 8s infinite}.siklus span{display:block;font-size:2rem}.siklus b{display:block}
+@keyframes aktif{0%,22%{border-color:var(--acc);background:#14b89a26;transform:scale(1.05)}28%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.siklus>div{animation:none}}
+.merek{position:relative;flex-wrap:nowrap;padding:44px 16px 18px!important;margin:4px 0 0!important}.merek svg{width:64px;height:64px}.merek h1{font-size:1.9rem!important;white-space:nowrap}.merek h1+div{font-size:.82rem;white-space:nowrap}.merek #huruf{position:absolute;top:10px;right:10px;float:none;width:44px;min-height:36px;height:36px;padding:0;border:0;border-radius:12px;background:#ffffff2b;color:#fff;font-size:.9rem}
+.oleh{text-align:center;margin:14px 0 8px;line-height:1.5}.catatan{font-size:.8rem;line-height:1.5;color:var(--mute);background:var(--card);border-left:4px solid var(--acc);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+nav{display:grid!important;overflow:visible!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:0!important;padding-left:2px!important;padding-right:2px!important}nav button{min-width:0!important;width:100%!important;flex:1 1 0!important;padding:6px 0!important;font-size:.55rem!important}nav svg{width:20px;height:20px}
+</style></head><body><main>
+<div class="merek"><svg viewBox="0 0 64 64" width="68" height="68" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#0b7285"/><g fill="#fff"><path d="M28 24C18 24 11 38 12 49c0 5 5 5 10 3 5-2 7-4 7-9z"/><path d="M36 24c10 0 17 14 16 25 0 5-5 5-10 3-5-2-7-4-7-9z"/></g><path d="M32 11v22l-6 7M32 33l6 7" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/></svg><div><h1>Napas Lega</h1><div>Hidup Lebih Sehat Tanpa Rokok</div></div><button id="huruf" aria-label="Perbesar atau perkecil huruf">A+</button></div>
+<div class="oleh"><b>Menemani Anda Berhenti Merokok</b><br>Oleh dr. Hafiz Hari Nugraha, Sp.P<br><span class="m">Dokter Spesialis Paru</span></div>
+<p class="catatan"><b>Panduan terapi ditujukan untuk orang dewasa.</b> Pengguna di bawah 18 tahun, ibu hamil, dan ibu menyusui perlu pendampingan tenaga kesehatan.</p>
+<nav></nav>
+
+<div id="beranda">
+<section style="text-align:center"><div class="big" id="bd">0</div><div id="bds">hari bebas rokok</div><p id="bu"></p></section>
+<button class="p sos" id="sos">Saya ingin merokok</button>
+<section><h2>Langkah Hari Ini</h2><p id="lg"></p><button class="p" id="lgb"></button></section>
+<button id="awal">Mulai dalam 3 langkah: tes, metode, tanggal</button><p></p>
+<section><h2>Seberapa siap Anda untuk berubah?</h2><p class="m">Nilai 1–10 hanya untuk refleksi diri, bukan alat ukur klinis yang tervalidasi.</p><label for="mo">Motivasi berhenti: <b id="mov"></b></label><input id="mo" type="range" min="1" max="10" value="5"><p id="mot" class="m"></p><label for="pd">Kepercayaan diri untuk berhenti: <b id="pdv"></b></label><input id="pd" type="range" min="1" max="10" value="5"><p id="pdmsg" class="m">Nilai ini adalah refleksi pribadi, bukan tes psikologis atau diagnosis.</p><p class="m">Perubahan tidak harus dilakukan sendirian. Bila Anda belum siap, aplikasi ini tetap dapat membantu mengenali alasan dan langkah awal.</p></section>
+<section><h2>Alasan Saya Berhenti</h2><input id="al" aria-label="Alasan saya berhenti" placeholder="Contoh: demi anak saya" maxlength="80"></section>
+<section><h2>Kenali Rokok dan Dampak yang Ditimbulkan</h2><details><summary>Dampak rokok bagi kesehatan</summary>
+<p>Asap rokok mengandung ribuan zat kimia. Sebagian bersifat toksik dan dapat menyebabkan kanker. Tidak ada jumlah rokok yang aman.</p>
+<ul><li><b>Jantung dan pembuluh darah:</b> meningkatkan risiko serangan jantung, stroke, dan gangguan pembuluh darah.</li><li><b>Paru dan pernapasan:</b> menyebabkan PPOK, memperburuk asma, meningkatkan batuk, dan meningkatkan risiko infeksi saluran napas.</li><li><b>Kanker:</b> meningkatkan risiko kanker paru serta beberapa kanker lain, termasuk mulut, tenggorokan, esofagus, dan kandung kemih.</li><li><b>Kesuburan dan kehamilan:</b> dapat mengganggu kesuburan serta meningkatkan risiko gangguan kehamilan dan kesehatan bayi.</li><li><b>Kesehatan mulut:</b> meningkatkan risiko penyakit gusi, gigi tanggal, dan gangguan penyembuhan luka.</li></ul>
+<p><b>Kabar baik:</b> berhenti merokok bermanfaat pada usia berapa pun, termasuk bagi orang yang sudah memiliki penyakit jantung atau paru.</p>
+</details><details><summary>Gejala Putus Nikotin</summary>
+<p>Gejala dapat mulai muncul beberapa jam setelah rokok terakhir, tetapi waktu kemunculannya berbeda pada setiap orang. Keluhan yang umum meliputi keinginan kuat merokok, mudah marah atau tersinggung, gelisah/cemas, sulit berkonsentrasi, gangguan tidur, sakit kepala, nafsu makan meningkat, konstipasi, dan cepat lelah.</p>
+<p>Gejala biasanya paling terasa pada beberapa hari pertama, kemudian berangsur membaik selama beberapa minggu. Durasi dan intensitasnya berbeda pada setiap orang.</p>
+<ul><li>Keinginan merokok biasanya datang bergelombang dan dapat mereda dalam beberapa menit. Tunda, lakukan 4D, pindah tempat, atau hubungi orang pendukung.</li><li>Minum air, makan teratur, bergerak ringan, atur tidur, dan kurangi sementara pemicu seperti kopi atau berkumpul di area merokok.</li><li>Jika suasana hati sangat memburuk, gejala menetap/mengganggu, atau muncul pikiran menyakiti diri, segera cari bantuan tenaga kesehatan. Bila ada bahaya langsung, hubungi layanan darurat/IGD.</li></ul>
+<p class="m">Nyeri dada, sesak napas berat, pingsan, atau gejala neurologis akut bukan gejala putus nikotin yang boleh dianggap biasa—segera ke IGD.</p>
+</details><details><summary>Melindungi keluarga dari asap rokok</summary>
+<p>Asap rokok orang lain berbahaya. Tidak ada tingkat paparan yang benar-benar aman, termasuk di rumah dan di dalam mobil.</p>
+<ul><li>Tetapkan rumah dan kendaraan sebagai area 100% bebas rokok.</li><li>Jangan merokok di dekat anak, ibu hamil, lansia, atau orang dengan penyakit jantung dan paru.</li><li>Membuka jendela, menyalakan kipas, atau merokok di ruangan lain tidak menghilangkan paparan sepenuhnya.</li><li>Minta anggota keluarga ikut mendukung proses berhenti, bukan menghakimi.</li></ul>
+</details>
+<details><summary>Bagaimana mengatasi gejala putus nikotin?</summary>
+<ul><li>Untuk craving: tunda 5–10 menit, lakukan 4D, pindah tempat, atau hubungi orang yang mendukung.</li><li>Untuk gelisah: berjalan ringan, peregangan, latihan napas, atau aktivitas singkat.</li><li>Untuk sulit tidur: jaga jam tidur, kurangi kafein terutama sore/malam, dan hindari layar menjelang tidur.</li><li>Untuk lapar atau ingin ngemil: siapkan buah, sayur, air putih, atau camilan sehat dalam porsi wajar.</li><li>Untuk sulit konsentrasi: pecah pekerjaan menjadi tugas pendek dan beri jeda.</li></ul>
+<p>Jika keluhan sangat mengganggu atau tidak membaik, konsultasikan dengan tenaga kesehatan. Jangan mengatasi gejala dengan kembali merokok.</p>
+</details>
+<details><summary>Bagaimana jika sempat merokok lagi?</summary>
+<p>Satu kali merokok atau satu batang setelah berhenti disebut <i>slip</i>, bukan berarti semua usaha gagal. Hentikan kembali sesegera mungkin, buang sisa rokok, kenali pemicunya, hubungi pendukung, dan lanjutkan rencana. Bila kembali merokok berulang, evaluasi rencana bersama dokter atau konselor—bukan menyalahkan diri sendiri.</p>
+</details><details><summary>Mitos: rokok “light”, rendah nikotin, atau herbal lebih aman</summary>
+<p>Fakta: label “light”, “mild”, atau “herbal” tidak membuat rokok aman. Membakar bahan tanaman tetap menghasilkan asap dan zat berbahaya. Mengurangi jumlah batang saja juga tidak menghapus risiko; sasaran terbaik adalah berhenti sepenuhnya.</p>
+</details><details><summary>Mitos: vape aman atau pasti efektif untuk berhenti merokok</summary>
+<p>Fakta: aerosol vape bukan sekadar uap air. Kandungannya dapat mencakup nikotin, partikel halus, dan zat kimia lain; komposisi berbeda antarproduk. Vape bukan produk bebas risiko. Pedoman PDPI 2024 tidak merekomendasikan rokok elektronik sebagai alat bantu berhenti merokok.</p>
+<p>Penggunaan rokok dan vape secara bersamaan (penggunaan ganda) tidak menghilangkan bahaya rokok. Bila Anda menggunakan vape, pilih jalur penilaian PSECDI dan konsultasikan rencana berhenti dengan tenaga kesehatan.</p>
+</details><details><summary>Diajak Teman Merokok?</summary><p>Katakan dengan tegas: “Terima kasih, saya sedang berhenti.” Beri tahu teman sejak awal dan menjauh sebentar bila perlu.</p></details><details><summary>Jika Anda menggunakan vape</summary>
+<p>Ketergantungan nikotin juga dapat terjadi pada rokok elektronik. Catat kapan dan dalam situasi apa Anda menggunakannya, termasuk segera setelah bangun tidur, saat stres, atau saat berkumpul.</p>
+<ul><li>Tentukan tujuan berhenti dan tanggal yang realistis.</li><li>Singkirkan perangkat, liquid, dan pengisi daya dari tempat yang mudah dijangkau saat tanggal berhenti tiba.</li><li>Kenali pemicu dan siapkan pengganti perilaku, misalnya berjalan, minum air, atau menghubungi pendukung.</li><li>Jangan beralih ke rokok konvensional. Bila juga merokok, rencanakan penghentian kedua produk bersama tenaga kesehatan.</li><li>Jangan menggunakan NRT atau obat lain untuk ketergantungan vape tanpa penilaian dokter/apoteker.</li></ul>
+</details>
+<details><summary>Persiapan sebelum tanggal berhenti</summary>
+<ol><li>Tentukan tanggal berhenti dalam waktu dekat yang realistis.</li><li>Tulis 2–3 alasan pribadi untuk berhenti.</li><li>Kenali pemicu utama: setelah makan, kopi, stres, berkendara, atau berkumpul dengan perokok.</li><li>Singkirkan rokok, korek, asbak, dan persediaan rokok dari rumah/kendaraan.</li><li>Beri tahu keluarga atau teman dan minta dukungan yang spesifik.</li><li>Siapkan strategi 4D dan konsultasi bila membutuhkan bantuan medis.</li></ol>
+</details>
+<details><summary>Apa yang terjadi saat berhenti?</summary>
+<p>Berhenti merokok dapat menimbulkan gejala putus nikotin karena tubuh beradaptasi tanpa nikotin. Gejala ini merupakan proses adaptasi tubuh tanpa nikotin; biasanya akan berkurang seiring waktu. Keinginan merokok dapat muncul kembali saat bertemu pemicu, bahkan setelah beberapa minggu atau bulan. Karena itu, strategi menghadapi pemicu tetap penting setelah gejala fisik membaik.</p>
+</details><p class="m">Konseling, dukungan sosial, dan obat yang sesuai dapat meningkatkan peluang berhenti. Keberhasilan berbeda pada setiap orang dan dipengaruhi ketergantungan, dukungan, serta tindak lanjut.</p></section>
+<section><h2>Rujukan dan layanan bantuan</h2><details><summary>Pedoman dan sumber edukasi</summary><ul>
+<li><a href="https://bukupdpi.klikpdpi.com/wp-content/uploads/2024/08/Buku-Rokok-2024.pdf" target="_blank" rel="noopener">PDPI. Pedoman Diagnosis dan Penatalaksanaan Berhenti Merokok di Indonesia, revisi 2024.</a></li>
+<li><a href="https://www.who.int/publications/i/item/9789240096431" target="_blank" rel="noopener">WHO. Clinical Treatment Guideline for Tobacco Cessation in Adults, 2024.</a></li>
+<li><a href="https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/quit-smoking-medications/how-to-use-quit-smoking-medicines/how-to-use-nicotine-gum.html" target="_blank" rel="noopener">CDC. How to Use Nicotine Gum.</a></li>
+<li><a href="https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/7-common-withdrawal-symptoms/index.html" target="_blank" rel="noopener">CDC. Gejala umum putus nikotin dan cara mengatasinya.</a></li>
+<li><a href="https://kemkes.go.id/id/layanan/-indonesian-stop-smoking-program" target="_blank" rel="noopener">Kementerian Kesehatan RI. Program Berhenti Merokok Indonesia, Quitina, dan Quitline.INA.</a></li>
+</ul><ul><li><a href="https://www.who.int/news-room/q-a-detail/health-benefits-of-smoking-cessation" target="_blank" rel="noopener">WHO: manfaat berhenti merokok</a></li><li><a href="https://www.cdc.gov/tobacco/secondhand-smoke/health.html" target="_blank" rel="noopener">CDC: bahaya asap rokok orang lain</a></li><li><a href="https://www.uspreventiveservicestaskforce.org/webview/#!/recommendation/1916" target="_blank" rel="noopener">USPSTF: skrining kanker paru</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4488952/" target="_blank" rel="noopener">Studi di Indonesia: rokok dan TBC</a></li></ul><p class="m">Rujukan ini mendukung edukasi umum. Keputusan terapi harus mempertimbangkan kondisi individu dan pedoman/protokol layanan yang berlaku.</p></details></section>
+<section><h2>Pencapaian Anda Saat Ini</h2><div id="capai"></div></section>
+</div>
+
+<div id="tes" hidden>
+<section>
+<h2>Penilaian Ketergantungan Nikotin</h2>
+<p>Pilih produk yang Anda gunakan. Jika menggunakan rokok konvensional dan vape, pilih “Keduanya” agar masing-masing dinilai dengan instrumen yang sesuai.</p>
+<label for="jenisProduk">Produk nikotin yang Anda gunakan</label>
+<select id="jenisProduk">
+<option value="">Pilih produk</option>
+<option value="rokok">Rokok konvensional</option>
+<option value="vape">Rokok elektronik (vape)</option>
+<option value="keduanya">Keduanya</option>
+</select>
+<p class="m">Hasil merupakan skrining, bukan diagnosis dan bukan satu-satunya dasar pemilihan terapi. Terjemahan ini adalah redaksi kerja untuk edukasi; belum boleh dianggap sebagai versi bahasa Indonesia yang tervalidasi secara psikometrik.</p>
+</section>
+<div id="ftndBox" hidden>
+<section><h2>FTND — Ketergantungan Rokok Konvensional</h2><p class="m">Fagerström Test for Nicotine Dependence terdiri dari 6 pertanyaan untuk menilai ketergantungan pada rokok konvensional.</p></section>
+<form id="f"></form>
+<section id="hasil" aria-live="polite" hidden></section>
+</div>
+<div id="psecdBox" hidden>
+<section><details open><summary>PSECDI — Ketergantungan Rokok Elektronik</summary>
+<p class="m">Penn State Electronic Cigarette Dependence Index terdiri dari 10 pertanyaan untuk menilai tanda ketergantungan pada vape. Instrumen ini bukan diagnosis; redaksi Indonesia pada aplikasi merupakan terjemahan kerja.</p>
+<form id="v"></form><div id="hv" aria-live="polite"></div>
+</details></section>
+</div>
+</div>
+
+<div id="metode" hidden>
+<section><h2>Cara 1: Berhenti Seketika (Cold Turkey)</h2><svg viewBox="0 0 240 150" style="display:block;width:100%;max-width:300px;margin:0 auto" role="img" aria-label="Animasi: rokok dibuang ke tempat sampah lalu muncul tanda berhasil"><g class="rk"><rect x="80" y="24" width="58" height="12" rx="2" fill="#fff" stroke="#8a9a9e"/><rect x="80" y="24" width="18" height="12" rx="2" fill="#d9932f"/><circle cx="139" cy="30" r="6" fill="#e4572e"/><path d="M142 20q-7-6 0-12t0-8" fill="none" stroke="#8a9a9e" stroke-width="2"/></g><path d="M82 78h60l-6 66H88z" fill="#0b7285"/><path d="M98 88v46M112 88v46M126 88v46" stroke="#fff" stroke-width="3"/><rect x="76" y="70" width="72" height="8" rx="4" fill="#075e6e"/><g class="ok"><circle cx="194" cy="60" r="28" fill="#2f9e44"/><path d="M180 60l10 10 18-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></svg><p style="text-align:center"><b>Tetapkan satu tanggal, lalu berhenti sepenuhnya.</b></p><p>Berhenti seketika adalah pilihan yang baik bila Anda siap. Tentukan tanggal berhenti, singkirkan rokok, korek, dan asbak; beri tahu keluarga; serta siapkan strategi menghadapi craving. Berhenti seketika tidak berarti harus berjuang tanpa bantuan—konseling dan terapi yang sesuai tetap dapat membantu.</p></section>
+<section><h2>Cara 2: Penundaan</h2><svg viewBox="0 0 240 150" style="display:block;width:100%;max-width:300px;margin:0 auto" role="img" aria-label="Animasi: jarum jam berputar, rokok pertama makin ditunda"><circle cx="120" cy="75" r="66" fill="#fff" stroke="#0b7285" stroke-width="8"/><path d="M120 17v10M120 123v10M62 75h10M168 75h10" stroke="#12333a" stroke-width="4"/><path class="jam" d="M120 75V32" stroke="#c2410c" stroke-width="5" stroke-linecap="round"/><path d="M120 75h26" stroke="#12333a" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="75" r="6" fill="#12333a"/></svg><p style="text-align:center"><b>Tunda 2 jam lebih lama setiap hari.</b></p><p>Tunda waktu rokok pertama sekitar 2 jam lebih lambat setiap hari sesuai rencana. Setelah tahap penundaan selesai, berhenti total pada tanggal yang sudah ditetapkan. Jika jadwal terasa tidak realistis, sesuaikan bersama tenaga kesehatan—jangan menunda tanpa batas.</p>
+<label for="n">Jam rokok pertama Anda sekarang</label><input id="n" type="time"><div id="jadwal"></div></section>
+<section><h2>Cara 3: Pengurangan</h2><svg viewBox="0 0 240 90" style="display:block;width:100%;max-width:300px;margin:0 auto" role="img" aria-label="Animasi: jumlah rokok berkurang satu per satu sampai habis"><defs><g id="btg"><rect width="16" height="62" rx="3" fill="#fff" stroke="#8a9a9e"/><rect y="44" width="16" height="18" rx="3" fill="#d9932f"/><rect width="16" height="7" rx="3" fill="#e4572e"/></g></defs><use href="#btg" class="k k1" x="40" y="14"/><use href="#btg" class="k k2" x="76" y="14"/><use href="#btg" class="k k3" x="112" y="14"/><use href="#btg" class="k k4" x="148" y="14"/><use href="#btg" class="k k5" x="184" y="14"/></svg><p style="text-align:center"><b>Kurangi sedikit demi sedikit sampai nol.</b></p><p>Kurangi jumlah rokok dengan target harian yang jelas hingga 0 batang pada tanggal berhenti yang telah ditetapkan. Jangan mengisap rokok yang tersisa hanya untuk memenuhi target. Bila pengurangan membuat Anda mengisap lebih dalam atau lebih sering, evaluasi kembali rencana dengan tenaga kesehatan.</p><label for="b3">Berapa batang rokok yang Anda isap per hari?</label><input id="b3" type="number" min="1" max="100" inputmode="numeric" placeholder="Contoh: 10"><div id="j3"></div></section>
+<section><h2>Terapi Pengganti Nikotin (NRT)</h2>
+<p>NRT membantu mengurangi gejala putus nikotin dan keinginan merokok dengan memberikan nikotin tanpa zat berbahaya dari asap pembakaran. Bentuknya antara lain permen karet, plester, tablet isap, semprot, atau inhaler. Ketersediaan tiap bentuk dapat berbeda.</p>
+<div class="alur" role="img" aria-label="Animasi urutan: kunyah, selipkan, kunyah lagi"><div><span class="e kunyah">😬</span><b>1. Kunyah</b><br>perlahan sampai terasa kesemutan</div><div><span class="e">😌</span><b>2. Selipkan</b><br>di antara pipi dan gusi</div><div><span class="e kunyah">🔁</span><b>3. Ulangi</b><br>sekitar 30 menit</div></div>
+<p style="text-align:center"><b>Teknik “kunyah dan selipkan” — jangan dikunyah terus seperti permen biasa.</b></p>
+<details><summary>Bagaimana memilih kekuatan permen karet nikotin?</summary>
+<ul><li><b>2 mg:</b> umumnya dipertimbangkan bila rokok pertama lebih dari 30 menit setelah bangun.</li><li><b>4 mg:</b> umumnya dipertimbangkan bila rokok pertama dalam 30 menit setelah bangun.</li></ul>
+<p class="m">Ini hanya gambaran umum, bukan resep atau penentuan dosis pribadi. Pemilihan kekuatan dan frekuensi perlu mempertimbangkan jumlah rokok, pola ketergantungan, kondisi kesehatan, produk yang tersedia, serta petunjuk kemasan. Tanyakan kepada dokter atau apoteker sebelum memulai, terutama bila Anda merokok kurang dari 10 batang/hari atau tidak merokok setiap hari.</p>
+</details>
+<details><summary>Aturan umum pemakaian permen karet nikotin</summary>
+<ul><li>Ikuti petunjuk pada kemasan produk yang digunakan dan arahan dokter/apoteker. Panduan umum di beberapa negara menggunakan permen karet setiap 1–2 jam pada fase awal; batas maksimum dapat berbeda menurut produk. CDC mencantumkan maksimum 24 butir/hari untuk produk yang menjadi rujukannya—jangan menganggap angka ini otomatis berlaku untuk semua merek di Indonesia.</li><li>Hindari makan atau minum 15 menit sebelum dan selama pemakaian, terutama minuman asam seperti kopi atau soda.</li><li>Kunyah perlahan sampai terasa kesemutan, lalu “parkirkan” di antara pipi dan gusi. Saat sensasi berkurang, kunyah kembali dan ulangi hingga sekitar 30 menit.</li><li>Jangan ditelan. Jauhkan dari anak-anak dan hewan peliharaan.</li></ul>
+<p>Penggunaan biasanya berlangsung beberapa minggu dan dosis/frekuensi diturunkan bertahap sesuai respons dan petunjuk produk. Tidak ada satu jadwal 16 minggu yang cocok untuk semua orang.</p>
+</details>
+<details><summary>Keamanan dan kapan perlu konsultasi</summary>
+<p>Minta penilaian dokter sebelum memakai NRT jika sedang hamil atau menyusui, berusia di bawah 18 tahun, baru mengalami serangan jantung, mengalami nyeri dada atau gangguan irama jantung yang belum stabil, atau memiliki kondisi medis kompleks. Jangan menunda pertolongan medis karena sedang mencoba NRT.</p>
+<p>Efek samping permen karet dapat berupa mual, cegukan, iritasi mulut/tenggorokan, nyeri rahang, atau berdebar. Hentikan pemakaian dan cari pertolongan medis bila muncul nyeri dada, pingsan, sesak berat, atau reaksi alergi berat.</p>
+</details>
+</section>
+<section>
+<h2>Apakah ada obat untuk membantu berhenti merokok?</h2>
+<p>Ya. Selain terapi pengganti nikotin (NRT), terdapat obat-obatan medis yang dapat membantu seseorang berhenti merokok.</p>
+<p>Pemilihan obat harus dilakukan oleh dokter berdasarkan tingkat ketergantungan nikotin, kondisi kesehatan, riwayat penyakit, dan obat lain yang sedang digunakan.</p>
+<p class="w"><b>Jangan membeli atau menggunakan obat berhenti merokok tanpa konsultasi dengan dokter.</b></p>
+<p>Jika Anda merasa sulit berhenti meskipun sudah mencoba beberapa kali, jangan menyerah. Konsultasikan dengan dokter atau dokter spesialis paru untuk mendapatkan pendampingan yang sesuai.</p>
+</section>
+<section><p class="m">Konseling, dukungan sosial, dan terapi yang sesuai dapat meningkatkan peluang berhenti. Bila Anda membutuhkan bantuan, hubungi layanan resmi Kementerian Kesehatan: <a href="https://kemkes.go.id/id/layanan/-indonesian-stop-smoking-program" target="_blank" rel="noopener">Program Berhenti Merokok Indonesia (Quitina dan Quitline.INA)</a>. Quitline: <a href="tel:08001776565">0-800-177-6565</a>; WhatsApp Quitina: <a href="https://wa.me/6282125900597" target="_blank" rel="noopener">0821-2590-0597</a>. Jam layanan dapat berubah, periksa laman Kemenkes.</p></section>
+<button class="p" onclick="show('hari');scrollTo(0,0)">Lanjut: tentukan tanggal berhenti</button><p></p>
+</div>
+
+
+<div id="program" hidden>
+<section>
+<h2>Pendampingan 30 Hari</h2>
+<p>Program 30 hari ini memberi satu fokus kecil setiap hari: mengelola craving, mengubah rutinitas, mencari dukungan, dan mencegah kembali merokok. Setiap orang memiliki perjalanan berbeda—tidak apa-apa bila perlu mengulang atau menyesuaikan langkah.</p>
+<p class="m">Centang kegiatan yang sudah dilakukan. Catatan tersimpan di perangkat ini.</p>
+<div class="big" id="hariProgram">0</div>
+<p style="text-align:center" id="faseProgram">Siapkan tanggal berhenti Anda.</p>
+</section>
+<section>
+<h2>Target dan pendampingan</h2>
+<div id="daftarProgram"></div>
+</section>
+<section>
+<h2>Jika belum berhasil hari ini</h2>
+<p>Jangan menganggap satu kali merokok sebagai kegagalan total. Hentikan kembali penggunaan, catat pemicunya, hubungi orang yang mendukung, dan perbarui rencana bersama tenaga kesehatan bila diperlukan.</p>
+</section>
+</div>
+<div id="hari" hidden>
+<section><h2>Rencana Saya</h2><label for="cara">Cara berhenti yang dipilih</label><select id="cara"><option value="">Pilih satu cara</option><option value="1">1. Cold turkey (berhenti seketika)</option><option value="2">2. Penundaan</option><option value="3">3. Pengurangan</option></select>
+<p id="ket"></p><div id="isi2" hidden></div><div id="isi3" hidden><label for="dh">Lama tiap tahap</label><select id="dh"><option value="1">1 hari</option><option value="2">2 hari</option></select></div>
+<div id="mulaiw" hidden><label for="ml">Tanggal mulai program</label><input id="ml" type="date"></div><p id="akhir"><b></b></p></section>
+<section><div class="big" id="d">0</div><p style="text-align:center;margin:0" id="ds">hari bebas rokok</p><p style="text-align:center" id="uang"></p></section>
+<section><label for="tg">Tanggal berhenti</label><input id="tg" type="date">
+<label for="bt">Rokok per hari sebelum berhenti (batang)</label><input id="bt" type="number" min="0">
+<label for="hg">Harga per batang (Rp)</label><input id="hg" type="number" min="0">
+<p class="m">Kalau sempat merokok lagi, itu bukan akhir. Catat pemicunya, lalu pilih tanggal mulai yang baru.</p></section>
+</div>
+
+<div id="edu" hidden>
+<section class="kenali"><h2>Mengapa Sulit Berhenti?</h2><div class="siklus"><div style="animation-delay:0s"><span>🚬</span><b>1. Merokok</b>Nikotin mencapai otak dalam sekitar 10 detik</div><div style="animation-delay:2s"><span>✨</span><b>2. Lega sesaat</b>Otak melepas dopamin</div><div style="animation-delay:4s"><span>📉</span><b>3. Kadar turun</b>Muncul gelisah dan ingin merokok</div><div style="animation-delay:6s"><span>🔁</span><b>4. Ulangi</b>Lingkaran ketagihan terbentuk</div></div><p><b>Ini kecanduan, bukan sekadar kurang niat.</b> Karena itu bantuan dan obat bisa diperlukan.</p></section>
+<section class="kenali"><h2>Perlu Anda Tahu</h2><details><summary><span aria-hidden="true">🩺</span>Kapan harus periksa ke dokter paru?</summary><p>Segera periksa bila batuk 2 minggu atau lebih, batuk darah, sesak, mengi, nyeri dada, atau berat badan turun tanpa sebab. Berhenti merokok tidak menggantikan pemeriksaan. Sesak berat atau nyeri dada: ke IGD.</p></details><details><summary><span aria-hidden="true">🦠</span>Rokok dan tuberkulosis (TBC)</summary><p>Merokok meningkatkan risiko terkena TBC dan memperburuk hasil pengobatannya. Merokok juga dapat membuat diagnosis terlambat. Pasien TBC sangat dianjurkan berhenti. <b>Batuk 2 minggu atau lebih: periksakan untuk TBC.</b></p></details><details><summary><span aria-hidden="true">⚖️</span>Apakah berat badan akan naik?</summary><p>Bisa naik, umumnya beberapa kilogram (sering sekitar 4–5 kg atau kurang), dan sebagian orang naik lebih banyak. Manfaat berhenti tetap jauh lebih besar. Pilih camilan sehat, banyak bergerak, dan jangan kembali merokok untuk menahan berat badan.</p></details><details><summary><span aria-hidden="true">🏠</span>Asap yang menempel</summary><p>Sisa zat rokok (<i>thirdhand smoke</i>) menempel di debu, baju, rambut, sofa, dan mobil, sehingga anak tetap dapat terpapar. Kipas angin atau membuka jendela tidak menghilangkannya. Rumah tanpa asap rokok adalah perlindungan terbaik.</p></details><details><summary><span aria-hidden="true">🫁</span>PPOK: jangan anggap “batuk perokok” biasa</summary><p>PPOK adalah penyempitan saluran napas yang menetap. Waspadai batuk berdahak menahun, mengi, dan sesak saat beraktivitas. Diagnosis dipastikan dengan <b>spirometri</b> (tes tiup). Berhenti merokok adalah langkah terpenting untuk memperlambat perburukan.</p></details><details><summary><span aria-hidden="true">🔍</span>Perlukah skrining kanker paru?</summary><p>Skrining memakai CT scan dosis rendah, bukan rontgen biasa, dan hanya untuk kelompok risiko tinggi. Sebagai contoh, pedoman Amerika Serikat (USPSTF) menyarankannya setiap tahun pada usia 50–80 tahun dengan riwayat merokok 20 <i>pack-year</i> (misalnya 1 bungkus isi 20 per hari selama 20 tahun), yang masih merokok atau berhenti dalam 15 tahun terakhir.</p><p>Tanyakan kepada dokter paru apakah Anda memerlukannya. Bila sudah ada gejala, segera periksa; itu bukan lagi skrining.</p></details><details><summary><span aria-hidden="true">🤔</span>Belum siap berhenti?</summary><p>Tidak apa-apa. Tanyakan pada diri: apa untungnya bagi saya, apa risikonya bila terus, dan apa yang menghalangi? Mulai dengan rumah bebas rokok, lalu nilai lagi.</p></details></section>
+</div>
+<div id="crv" hidden>
+<section id="ingat" hidden></section>
+<section style="text-align:center"><h2>Ingin Merokok? Tarik Napas Dulu</h2><div class="paru"><div id="bola" aria-hidden="true"></div><div id="fase" aria-live="assertive">Siap?</div></div><p id="aba" aria-live="polite">Latihan 1 menit: tarik napas saat lingkaran membesar, hembuskan saat mengecil.</p><button class="p" id="mulai">Mulai latihan</button></section>
+<section><h2>Saat Ingin Merokok: Lakukan 4D</h2><p>4D adalah empat langkah singkat untuk melewati keinginan merokok sampai mereda.</p>
+<div class="d4"><span class="e putar">⏳</span><div><b>1. Tunda (Delay)</b><br>Jangan langsung menyalakan rokok. Tunggu 5–10 menit, keinginan biasanya melemah.</div></div>
+<div class="d4"><span class="e napas">🌬️</span><div><b>2. Tarik napas dalam (Deep breathing)</b><br>Tarik napas 4 detik, hembuskan perlahan 6 detik. Ulangi beberapa kali agar lebih tenang.</div></div>
+<div class="d4"><span class="e minum">🥤</span><div><b>3. Minum air putih (Drink water)</b><br>Minum seteguk demi seteguk untuk menyibukkan mulut dan tangan.</div></div>
+<div class="d4"><span class="e jalan">🚶</span><div><b>4. Alihkan perhatian (Do something else)</b><br>Berjalan sebentar, menelepon teman, atau lakukan hal yang Anda sukai.</div></div></section>
+<section><h2>Catat Keinginan Merokok</h2>
+<label for="int">Seberapa kuat? <b id="iv">5</b> dari 10</label><input id="int" type="range" min="1" max="10" value="5">
+<label for="pm">Pemicu</label><select id="pm"><option>Setelah makan</option><option>Minum kopi</option><option>Stres</option><option>Bersama perokok</option><option>Bosan</option><option>Lainnya</option></select>
+<label for="hs">Apa yang terjadi?</label><select id="hs"><option>Berhasil menahan</option><option>Merokok</option></select>
+<p><button class="p" id="simpan">Simpan catatan</button></p><div id="ok" class="m" aria-live="polite"></div></section>
+<section><h2>Riwayat</h2><div id="ringkas" class="m"></div><ul id="log"></ul></section>
+</div>
+
+<p class="m">Alat bantu edukasi dan pendampingan mandiri; bukan layanan diagnosis, resep, atau pengganti konsultasi dokter. Hindari memasukkan nama atau informasi identitas.</p>
+<p class="m">Materi: dr. Hafiz Hari Nugraha, Sp.P, Dokter Spesialis Paru. Diperbarui Desember 2026.</p>
+<section><details><summary>Kebijakan Privasi</summary><ul><li>Aplikasi tidak meminta nama atau nomor identitas, dan tidak perlu akun.</li><li>Skor assessment, pilihan rencana, alasan berhenti, catatan craving, dan centang program pendampingan disimpan di penyimpanan lokal browser pada perangkat ini. Jawaban per pertanyaan tidak disimpan sebagai riwayat. Aplikasi tidak mengirim data tersebut ke dokter atau pihak lain.</li><li>Orang lain yang memakai perangkat yang sama dapat melihatnya. Hapus kapan saja dengan tombol “Hapus semua data”.</li><li>Penyedia layanan tempat aplikasi ini dibuka dapat mencatat data akses teknis sesuai kebijakan mereka.</li></ul></details></section>
+<section style="text-align:center"><h2>Hubungi dr. Hafiz Hari Nugraha, Sp.P</h2><p><span class="dua"><a class="sos-k" href="https://www.instagram.com/dr.hafizhari" target="_blank" rel="noopener"><span aria-hidden="true"><img alt="" width="32" height="32" style="display:block;background:#fff;border-radius:8px;padding:3px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEbUlEQVR42u2bSWhUQRCGv9GMSQ6joFEhintwJweNGkFEcAVFEVTQixclySmCc9Kz3qL3HLxpBFFRg1sOehFFIctJcRmNewziniHG5ZCKhLa738ybnjfvZfLDY5ie7uqqf/pVd3VXx8gOZcBqYL18zgUmSvkYgsVvIA18BJ4Cd4A2+Uy77mwKkATagQHgT0ifAdExKTrnjDjQAHSH2GjT0y26x/0aPwu4GkHD1eeq2JIVlst79WeEPE/Fpv8QMxh/BZjqQVIaeAG8Ar4CvwJ2gmOBBDAdmCmO2Ib3wFbgga3STOCZB5sdwCFgYQadBoEy0eWQ6GbT/ZnYqMU44LqlcQ9QD5QTXpSLjj0WO66Lrf+hwdKoHVhMdLBYdDbZU682mAy8sRhfSfRQaSHhtdj8D0lDxQ/yfoUV44E1wCbDVLdQbNDZlhzuRLoMlepCbPxO4NEwXT8BTRrHXG+wrWuo7jrD8rYrJF5eh7UyDesMO6mZJboMy+Z1AMcNghpDanzMY4X6A6hS2jQa6h4HuK35oQ+YH1ICEsBLj/l+p9Jmvtik1rtdIiGtiudAKg/KlwBzgHmyIJkg5Z9lVflEFisDFhkDQL9HP33K95TYtEApnwvwXcNMm2PDq4FjMi398Bi+7VK32iKv2SLjrTrFCdo0db8ja3j1h/OODF8CnDYMP6+nT9ouMUSqTzRtfgH7DbqcN9TXdn7OQaCSlKkp10juk8gaq/QxBzglQ/sdcAvYbtHpnEG+cwISwJk8hLRnRLauv0kZ6BUIAQngWp43NxI+ddMSUOI4Pm+WZanNg98FbgKdQK+UV4jT2wCsktlCh83Sxz6X+w+uRkDS49+7ANRmIKdW6tpkHXY1AlwRsAj4YpD1DTjoQ+GD0lYn84v0GRoCWizGb8thdG6zkNASFgKWWgKTAw5e0QMG2WnpOycCXJzm7AVKNeWXxGHlimbgsqa8VPouqBOMG0LNfmCFwxlmhcjUhezxQo6A2ZrQE+AecN8hAfdFpooq0cE3ciWgyrBpcmPIwTicqm9oyssMf0BgBMwwlHfmIZTuzFKHQAiYYCjvzQMBvVnqEAgBkUeuBHw2lFfkQdeKLHUIhIBuyw6Qa1RnqUMgBDxGn46yEf3Js1/ERKaKtOhQMAJSBgVWAjUOCagRmbo/IFVIAn4CrYYV4hGHBBw1rPhaRYeC7gdEOhgaDYdHN0TCuSV2MagtMZebok3AMmCP4fcdDCYp5bIpCnAWOOFygVHU2+KuY4GvwC4fDipTR7tb+iCsI2AIQRyN4coJRvFw1A+Mh6NBHo934H083oH38bgfaI/HYwymuk5TKj8UBfodKxGXPTxbgkTKxfJWwTiZddQEidcQvRQZPzCmyIxh8IaFijJgywgiYAv6zds7EM00uWzgmSYX1UTJTFGHR6KkbR0f9lRZL2SUKgujydJAkafLD82VXhcmGgj/hYkGfF6YgCK8MjN6acqAork2Z8Msivji5PDgpWivzg7HiL08HfPhcUfU9fm/TSnuI1if6vsAAAAASUVORK5CYII="></span>Instagram<br>@dr.hafizhari</a><a class="sos-k" href="https://www.threads.net/@dr.hafizhari" target="_blank" rel="noopener"><span aria-hidden="true"><img alt="" width="38" height="38" style="display:block;border:1px solid #fff;border-radius:10px" src="data:image/png;base64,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"></span>Threads<br>@dr.hafizhari</a></span></p><p class="m">Bukan layanan darurat. Untuk keluhan berat seperti nyeri dada atau sesak, segera ke IGD.</p></section>
+<button id="hapus">Hapus semua data</button>
+</main>
+<script>
+const $=i=>document.getElementById(i),K='napaslega';
+let S={log:[]};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+
+const ik=d=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><br>`;
+const tabs={beranda:ik('M3 11l9-8 9 8M5 10v10h14V10')+'Beranda',tes:ik('M9 4h6v3H9zM9 5H5v16h14V5h-4M8 13l2 2 5-5')+'Tes',metode:ik('M5 21V4h12l-2 4 2 4H5')+'Metode',hari:ik('M4 5h16v16H4zM4 10h16M8 3v4M16 3v4')+'Rencana',edu:ik('M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14')+'Edukasi',crv:ik('M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7')+'Craving',program:ik('M4 5h16v15H4zM8 3v4M16 3v4M8 12l2 2 5-5')+'30 hari'};
+for(const[k,v]of Object.entries(tabs)){const b=document.createElement('button');b.innerHTML=v;b.dataset.k=k;b.setAttribute('aria-label',k==='crv'?'Latihan menghadapi keinginan merokok':k==='program'?'Program pendampingan 30 hari':k==='tes'?'Penilaian ketergantungan nikotin':k);b.onclick=()=>show(k);document.querySelector('nav').append(b)}
+function langkah(){const L=S.skor==null?['Kenali tingkat ketergantungan Anda lewat tes singkat.','Mulai tes','tes']:!S.tg?['Pilih cara berhenti, lalu tentukan tanggalnya.','Pilih metode','metode']:$('ds').textContent.includes('menuju')?['Siapkan diri: singkirkan rokok dan beri tahu keluarga.','Lihat rencana','hari']:['Pertahankan. Catat bila muncul keinginan merokok.','Catat craving','crv'];
+$('lg').textContent=L[0];$('lgb').textContent=L[1];$('lgb').onclick=()=>{show(L[2]);scrollTo(0,0)}}
+function show(k){if(k==='beranda')langkah();if(k==='program')renderProgram();for(const t in tabs)$(t).hidden=t!==k;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k))}
+
+const Q=[
+['Berapa banyak rokok yang biasanya Anda isap dalam satu hari?',[['10 batang atau kurang',0],['11–20 batang',1],['21–30 batang',2],['31 batang atau lebih',3]]],
+['Seberapa cepat setelah bangun tidur Anda mengisap rokok pertama?',[['Dalam 5 menit',3],['6–30 menit',2],['31–60 menit',1],['Lebih dari 60 menit',0]]],
+['Rokok mana yang paling sulit Anda tinggalkan?',[['Rokok pertama pada pagi hari',1],['Rokok lainnya',0]]],
+['Apakah Anda merokok lebih banyak dalam 2 jam pertama setelah bangun dibandingkan sisa hari?',[['Tidak',0],['Ya',1]]],
+['Apakah sulit bagi Anda menahan keinginan merokok di tempat yang dilarang merokok?',[['Tidak',0],['Ya',1]]],
+['Apakah Anda tetap merokok ketika sedang sakit berat sehingga harus berbaring hampir sepanjang hari?',[['Tidak',0],['Ya',1]]]]
+$('f').innerHTML=Q.map((q,i)=>`<fieldset><legend>${i+1}. ${q[0]}</legend>${q[1].map(o=>`<label><input type="radio" name="q${i}" value="${o[1]}" required>${o[0]}</label>`).join('')}</fieldset>`).join('')+'<div id="maju" class="m"></div><p><button type="button" id="balik">Kembali</button></p><p><button type="button" class="p" id="lanjut">Berikutnya</button></p>';
+let no=0;const F=$('f').querySelectorAll('fieldset');
+function soal(i){no=i;F.forEach((x,j)=>x.hidden=j!==i);$('maju').textContent=`Pertanyaan ${i+1} dari ${Q.length}`;$('balik').hidden=!i;$('lanjut').textContent=i<Q.length-1?'Berikutnya':'Lihat hasil'}
+function maju(){if(!F[no].querySelector(':checked')){$('maju').textContent='Pilih salah satu jawaban dulu.';return}no<Q.length-1?soal(no+1):$('f').requestSubmit()}
+$('lanjut').onclick=maju;$('balik').onclick=()=>soal(no-1);$('f').onchange=()=>{if(no<Q.length-1)maju()};soal(0);
+function hasil(s){
+const t=s<=3?'rendah':s<=6?'sedang':'tinggi';
+const a=s<=3?'Skor menunjukkan tingkat ketergantungan fisik yang relatif lebih rendah. Dukungan dan strategi berhenti tetap dapat membantu.':s<=6?'Skor menunjukkan tingkat ketergantungan fisik sedang. Konseling dan dukungan dapat membantu Anda merencanakan upaya berhenti.':'Skor menunjukkan tingkat ketergantungan fisik yang lebih tinggi. Konsultasi dengan dokter dapat membantu menentukan dukungan dan pilihan terapi yang sesuai.';
+$('hasil').hidden=false;
+$('hasil').innerHTML=`<h2>Hasil FTND</h2><p><b>Skor ${s} dari 10 — ketergantungan ${t}.</b></p><p>${a}</p><p class="m">Kategori mengikuti Pedoman Berhenti Merokok PDPI 2024: 0–3 rendah; 4–6 sedang; 7–10 tinggi. FTND merupakan alat skrining ketergantungan fisik pada rokok konvensional, bukan diagnosis tunggal. Penilaian klinis tetap mempertimbangkan pola penggunaan, kondisi kesehatan, dan kesiapan berhenti.</p><button class="p" onclick="show('metode');scrollTo(0,0)">Lanjut: pilih metode</button>`}
+$('f').onsubmit=e=>{e.preventDefault();S.skor=[...new FormData(e.target).values()].reduce((a,b)=>a+ +b,0);save();hasil(S.skor);$('hasil').scrollIntoView()};
+
+const YT=[['Ya',1],['Tidak',0]],V=[
+['Biasanya, berapa kali sehari Anda menggunakan rokok elektronik? (1 kali = sekitar 15 isapan atau berlangsung sekitar 10 menit)',[['0–4',0],['5–9',1],['10–14',2],['15–19',3],['20–29',4],['30 atau lebih',5]]],
+['Pada hari ketika Anda bebas menggunakan vape, berapa lama setelah bangun tidur Anda pertama kali menggunakannya?',[['0–5 menit',5],['6–15 menit',4],['16–30 menit',3],['31–60 menit',2],['61–120 menit',1],['121 menit atau lebih',0]]],
+['Apakah Anda terkadang terbangun pada malam hari untuk menggunakan vape?',YT],
+['Jika ya, biasanya berapa malam dalam seminggu Anda terbangun untuk menggunakannya?',[['Tidak pernah atau 0–1 malam',0],['2–3 malam',1],['4 malam atau lebih',2]]],
+['Apakah saat ini Anda menggunakan vape karena sangat sulit berhenti menggunakannya?',YT],
+['Apakah Anda pernah mengalami dorongan kuat untuk menggunakan vape?',YT],
+['Dalam satu minggu terakhir, seberapa kuat dorongan Anda untuk menggunakan vape?',[['Tidak ada atau ringan',0],['Menengah atau kuat',1],['Sangat kuat',2]]],
+['Apakah sulit bagi Anda untuk tidak menggunakan vape di tempat yang melarang penggunaannya?',YT],
+['Ketika tidak menggunakan vape untuk beberapa waktu atau saat mencoba berhenti, apakah Anda merasa lebih mudah marah atau tersinggung karena tidak dapat menggunakannya?',YT],
+['Apakah Anda merasa gugup, gelisah, atau cemas karena tidak dapat menggunakan vape?',YT]];
+$('v').innerHTML=V.map((q,i)=>`<label for="v${i}">${i+1}. ${q[0]}</label><select id="v${i}" required><option value="">Pilih jawaban</option>${q[1].map(o=>`<option value="${o[1]}">${o[0]}</option>`).join('')}</select>`).join('')+'<p><button class="p">Lihat hasil vape</button></p>';
+// Item 4 hanya dijawab bila pengguna menjawab “Ya” pada item 3.
+$('v3').disabled=true;
+$('v3').value='0';
+$('v2').addEventListener('change',()=>{
+  const terbangun=$('v2').value==='1';
+  $('v3').disabled=!terbangun;
+  if(!terbangun)$('v3').value='0';
+  else $('v3').value='';
+});
+function hasilVape(s){
+const t=s<=3?'tidak tergantung':s<=8?'rendah':s<=12?'sedang':'tinggi';
+const a=s<=3?'Skor menunjukkan tidak ada atau sangat sedikit tanda ketergantungan berdasarkan indeks ini.':s<=8?'Skor menunjukkan tanda ketergantungan tingkat rendah.':s<=12?'Skor menunjukkan tanda ketergantungan tingkat sedang.':'Skor menunjukkan tanda ketergantungan tingkat tinggi.';
+$('hv').innerHTML=`<p><b>Hasil PSECDI: ${s} dari 20 — ${t}.</b></p><p>${a}</p><p class="m">Kategori Penn State: 0–3 tidak tergantung; 4–8 rendah; 9–12 sedang; 13 atau lebih tinggi. Hasil ini adalah skrining, bukan diagnosis. PSECDI tidak dapat dibandingkan langsung dengan skor FTND.</p>`;
+}
+$('v').onsubmit=e=>{e.preventDefault();const s=V.reduce((a,q,i)=>a+ +$('v'+i).value,0);S.skorV=s;save();hasilVape(s)};
+$('b3').oninput=()=>{const n=Math.floor(+$('b3').value);const L=n>0&&n<=100?[...new Set([5,4,3,2,1,0].map(i=>Math.ceil(n*i/5)))]:[];
+$('j3').innerHTML=L.length?'<ul>'+L.map((b,i)=>`<li>Tahap ${i+1}: maksimal ${b} batang per hari${b===0?' — berhenti total':''}</li>`).join('')+'</ul><p class="m">Setiap tahap berlangsung sesuai pilihan 1–2 hari. Jangan mengisap batang yang tersisa hanya untuk memenuhi target.</p>':''};
+function jadwal(){const[h,m]=$('n').value.split(':').map(Number);let x='';
+if(Number.isFinite(h)&&Number.isFinite(m)){for(let i=1;i<=7;i++){const total=h*60+m+120*i;const offset=Math.floor(total/1440);const hh=Math.floor((total%1440)/60);const mm=total%60;x+=`<li>Hari ${i}${offset?' (lewat tengah malam)':''}: mulai jam ${String(hh).padStart(2,'0')}.${String(mm).padStart(2,'0')}</li>`}}
+$('jadwal').innerHTML=x?`<ul>${x}</ul><p>Setelah tahap penundaan hari ke-7, berhenti total pada hari berikutnya sesuai rencana.</p>`:''}
+$('n').oninput=jadwal;
+
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function hitung(){const t=S.tg,sel=t?Math.round((new Date(today())-new Date(t))/864e5):0,h=Math.max(0,sel);
+$('d').textContent=h;$('ds').textContent=sel<0?`${-sel} hari lagi menuju tanggal berhenti`:'hari bebas rokok';
+const btg=h*(+S.bt||0);$('uang').textContent=btg?`${btg.toLocaleString('id-ID')} batang tidak diisap, hemat Rp${(btg*(+S.hg||0)).toLocaleString('id-ID')}`:'';
+$('huruf').onclick=()=>{$('huruf').textContent=document.documentElement.classList.toggle('besar')?'A−':'A+'};
+$('bd').style.setProperty('--p',Math.min(100,h/([1,3,7,14,30,365,1825,3650,5475].find(n=>n>h)||5475)*100)+'%');
+$('bd').textContent=h;$('bds').textContent=$('ds').textContent;$('bu').innerHTML='<span class="stat">'+[['🚬',btg.toLocaleString('id-ID'),'batang dihindari'],['💰','Rp'+(btg*(+S.hg||0)).toLocaleString('id-ID'),'uang dihemat']].map(([a,b,c])=>`<span>${a}<b>${b}</b>${c}</span>`).join('')+'</span>';
+$('capai').innerHTML='<ol class="garis">'+[[1,'20 menit pertama','❤️','Denyut jantung mulai turun dalam sekitar 20 menit setelah rokok terakhir.'],[1,'12 jam pertama','🩸','Kadar karbon monoksida dalam darah turun menuju kisaran normal dalam sekitar 12 jam.'],[14,'2 minggu–3 bulan','🚶','Sirkulasi dan fungsi paru mulai membaik; risiko serangan jantung mulai menurun.'],[30,'1–9 bulan','🫁','Batuk dan sesak napas dapat berkurang. Perbaikan tiap orang berbeda.'],[365,'1 tahun','💓','Risiko tambahan penyakit jantung koroner sekitar setengah dibandingkan orang yang tetap merokok.'],[1825,'5–15 tahun','🧠','Risiko stroke terus menurun; pada sebagian orang dapat mendekati risiko orang yang tidak merokok.'],[3650,'10–15 tahun','🎗️','Risiko kematian akibat kanker paru sekitar setengah dibandingkan orang yang tetap merokok setelah sekitar 10–15 tahun; risiko beberapa kanker lain juga menurun.'],[5475,'15 tahun','🏆','Risiko penyakit jantung koroner dapat mendekati orang yang tidak merokok.']].map(([n,t,e,x],i)=>`<li class="${h>=n?'ya':''}" style="animation-delay:${i*.18}s"><span>${e}</span><div><b>${t}${h>=n?' ✓':''}</b><br>${x}</div></li>`).join('')+'</ol><p class="m">Ini adalah perkiraan perubahan kesehatan pada populasi, bukan janji bahwa setiap orang akan mengalami perubahan tepat pada waktu tersebut. Manfaat berhenti tetap ada pada usia berapa pun. Tanda ✓ menunjukkan tahap perkiraan yang sudah terlewati.</p>';
+$('al').value=S.al||'';$('ingat').hidden=!S.al;$('ingat').textContent='Ingat alasan Anda: '+(S.al||'')}
+const MO=['Motivasi masih sangat rendah. Tidak apa-apa—mulai dengan mencari alasan pribadi untuk berubah.','Motivasi masih rendah. Coba pikirkan manfaat yang paling berarti bagi Anda.','Anda mulai mempertimbangkan perubahan. Pelajari pilihan bantuan yang tersedia.','Anda mulai mempertimbangkan perubahan. Bicarakan kekhawatiran yang menghambat.','Motivasi sedang. Pilih satu langkah kecil yang dapat dilakukan hari ini.','Motivasi mulai menguat. Pertimbangkan menentukan tanggal berhenti.','Anda cukup termotivasi. Susun rencana menghadapi pemicu dan craving.','Motivasi tinggi. Libatkan keluarga atau teman pendukung.','Motivasi sangat tinggi. Siapkan tanggal berhenti dan strategi dukungan.','Motivasi sangat kuat. Pertahankan rencana dan minta bantuan bila diperlukan.'];
+function skala(){$('mo').value=S.mo||5;$('pd').value=S.pd||5;$('mov').textContent=$('mo').value+' dari 10';$('pdv').textContent=$('pd').value+' dari 10';$('mot').textContent=MO[$('mo').value-1];$('pdmsg').textContent=+$('pd').value<=3?'Kepercayaan diri masih rendah. Kita bisa mulai dari langkah kecil dan dukungan yang realistis.':+$('pd').value<=7?'Kepercayaan diri sedang. Tentukan satu situasi sulit dan rencanakan cara menghadapinya.':'Kepercayaan diri cukup kuat. Siapkan dukungan agar keyakinan ini tetap terjaga.'}
+for(const k of['mo','pd'])$(k).oninput=e=>{S[k]=e.target.value;save();skala()};skala();
+$('al').oninput=e=>{S.al=e.target.value;save();hitung()};
+
+const programTasks=[
+{day:0,title:'Persiapan — kenali alasan',desc:'Tuliskan alasan terpenting Anda ingin berhenti. Simpan di tempat yang mudah dilihat.'},
+{day:1,title:'Hari 1 — mulai bebas rokok',desc:'Singkirkan rokok, korek, dan asbak. Beri tahu satu orang yang Anda percaya bahwa hari ini adalah tanggal berhenti.'},
+{day:2,title:'Hari 2 — hadapi craving pertama',desc:'Saat ingin merokok, tunda 5–10 menit dan lakukan 4D. Catat pemicu yang muncul.'},
+{day:3,title:'Hari 3 — rawat tubuh',desc:'Minum cukup, makan teratur, dan lakukan aktivitas fisik ringan. Gejala putus nikotin bisa terasa kuat pada hari-hari awal.'},
+{day:4,title:'Hari 4 — ubah rutinitas pagi',desc:'Ganti kebiasaan yang biasanya diikuti rokok, misalnya dengan mandi, berjalan, atau minum air.'},
+{day:5,title:'Hari 5 — siapkan jawaban',desc:'Latih kalimat singkat saat ditawari rokok: “Terima kasih, saya sedang berhenti.”'},
+{day:6,title:'Hari 6 — kenali pemicu emosi',desc:'Catat apakah stres, marah, sedih, atau bosan memicu keinginan merokok. Pilih respons alternatif.'},
+{day:7,title:'Hari 7 — evaluasi minggu pertama',desc:'Apresiasi usaha Anda. Lihat catatan craving dan tentukan strategi yang paling membantu.'},
+{day:8,title:'Hari 8 — setelah makan',desc:'Ubah rutinitas setelah makan: langsung sikat gigi, berjalan sebentar, atau bereskan meja.'},
+{day:9,title:'Hari 9 — minuman dan kopi',desc:'Jika kopi memicu craving, ubah waktu, tempat, atau sementara pilih minuman lain.'},
+{day:10,title:'Hari 10 — lingkungan bebas asap',desc:'Pastikan rumah dan kendaraan bebas rokok. Minta orang serumah tidak merokok di dalamnya.'},
+{day:11,title:'Hari 11 — gerak singkat',desc:'Coba berjalan 10–15 menit atau aktivitas ringan sesuai kemampuan.'},
+{day:12,title:'Hari 12 — dukungan sosial',desc:'Hubungi teman atau keluarga yang mendukung. Sampaikan bentuk dukungan yang Anda butuhkan.'},
+{day:13,title:'Hari 13 — hadapi stres',desc:'Pilih satu cara sehat untuk meredakan stres: napas perlahan, peregangan, ibadah, musik, atau berbicara.'},
+{day:14,title:'Hari 14 — evaluasi dua minggu',desc:'Tinjau kemajuan dan kesulitan. Bila craving masih berat, konsultasikan pilihan bantuan kepada dokter.'},
+{day:15,title:'Hari 15 — kenali situasi berisiko',desc:'Buat rencana sebelum menghadiri acara atau bertemu teman yang merokok.'},
+{day:16,title:'Hari 16 — lindungi waktu istirahat',desc:'Jaga jadwal tidur dan kurangi kafein jika mengganggu tidur.'},
+{day:17,title:'Hari 17 — siapkan pengganti kebiasaan',desc:'Sediakan air putih, permen bebas gula, atau benda kecil untuk menyibukkan tangan.'},
+{day:18,title:'Hari 18 — tinjau penghematan',desc:'Hitung uang yang tidak digunakan untuk membeli rokok. Tentukan hadiah sehat untuk diri sendiri.'},
+{day:19,title:'Hari 19 — perkuat alasan',desc:'Baca kembali alasan Anda berhenti. Tambahkan manfaat yang mulai Anda rasakan.'},
+{day:20,title:'Hari 20 — jika ada slip',desc:'Jika sempat merokok, hentikan kembali, catat pemicu, dan lanjutkan rencana. Slip bukan kegagalan total.'},
+{day:21,title:'Hari 21 — evaluasi tiga minggu',desc:'Identifikasi strategi paling efektif dan situasi yang masih perlu diantisipasi.'},
+{day:22,title:'Hari 22 — rencana akhir pekan',desc:'Rencanakan kegiatan bebas asap rokok dan cara menolak tawaran rokok.'},
+{day:23,title:'Hari 23 — jaga lingkungan',desc:'Hindari area merokok dan minta teman tidak menawarkan rokok.'},
+{day:24,title:'Hari 24 — kelola emosi',desc:'Kenali emosi yang muncul tanpa menghakimi diri. Ambil jeda sebelum merespons craving.'},
+{day:25,title:'Hari 25 — evaluasi bantuan',desc:'Jika menggunakan NRT sesuai arahan tenaga kesehatan, ikuti petunjuk produk dan konsultasikan keluhan atau pertanyaan.'},
+{day:26,title:'Hari 26 — siapkan rencana jangka panjang',desc:'Tuliskan tiga situasi yang berisiko membuat Anda kembali merokok dan respons untuk masing-masing.'},
+{day:27,title:'Hari 27 — libatkan pendukung',desc:'Sampaikan kemajuan kepada orang yang mendukung dan minta mereka tetap membantu setelah hari ke-30.'},
+{day:28,title:'Hari 28 — rayakan kemajuan',desc:'Pilih hadiah yang sehat. Ingat bahwa setiap hari tanpa rokok adalah kemajuan.'},
+{day:29,title:'Hari 29 — rencana jika craving datang lagi',desc:'Simpan strategi 4D dan nomor/ kontak pendukung agar mudah diakses.'},
+{day:30,title:'Hari 30 — lanjutkan perjalanan',desc:'Selamat mencapai 30 hari. Pertahankan lingkungan bebas asap, dukungan, dan rencana pencegahan kekambuhan.'}
+]
+function renderProgram(){
+ const quit=S.tg?new Date(S.tg+'T00:00:00'):null;
+ const now=new Date(today()+'T00:00:00');
+ const elapsed=quit?Math.floor((now-quit)/86400000)+1:0;
+ const day=quit?Math.max(0,Math.min(30,elapsed)):0;
+ $('hariProgram').textContent=quit?(elapsed<=0?'Siap':`Hari ${day} / 30`):'30';
+ $('faseProgram').textContent=!quit?'Tentukan tanggal berhenti pada tab Rencana untuk memulai hitungan.':elapsed<=0?'Persiapan sebelum tanggal berhenti.':elapsed>30?'Selamat! Anda telah melewati 30 hari. Teruskan dukungan dan rencana pencegahan kekambuhan.':`Fokus saat ini: ${programTasks.filter(t=>t.day<=day).slice(-1)[0]?.title||'Hari berhenti'}.`;
+ const completed=S.programDone||{};
+ const doneCount=programTasks.filter((t,i)=>completed[i]).length;
+ $('faseProgram').textContent += ` · ${doneCount} dari ${programTasks.length} target ditandai selesai.`;
+ $('daftarProgram').innerHTML=programTasks.map((t,i)=>{
+   const due=t.day===0||(quit&&elapsed>=t.day);
+   const checked=!!completed[i];
+   const isCurrent=quit?elapsed===t.day:t.day===0;
+   return `<details class="task30" ${isCurrent?'open':''}><summary><span>${t.title}</span><span class="taskState">${checked?'✓ Selesai':due?'Bisa dikerjakan':'Belum waktunya'}</span></summary><p>${t.desc}</p><label class="taskCheck"><input type="checkbox" data-program="${i}" ${checked?'checked':''} ${due?'':'disabled'}> Tandai selesai</label></details>`;
+ }).join('');
+ $('daftarProgram').querySelectorAll('[data-program]').forEach(el=>el.addEventListener('change',e=>{
+   S.programDone=S.programDone||{};S.programDone[e.target.dataset.program]=e.target.checked;save();renderProgram();
+ }));
+}
+$('jenisProduk').onchange=e=>{
+const v=e.target.value;S.jenisProduk=v;save();
+$('ftndBox').hidden=!(v==='rokok'||v==='keduanya');
+$('psecdBox').hidden=!(v==='vape'||v==='keduanya');
+if(v==='rokok'||v==='keduanya')$('ftndBox').scrollIntoView({behavior:'smooth',block:'start'});
+else if(v==='vape')$('psecdBox').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('awal').onclick=()=>{delete S.skor;delete S.skorV;save();$('f').reset();$('hasil').hidden=true;$('hv').innerHTML='';soal(0);show('tes')};
+$('sos').onclick=()=>{show('crv');scrollTo(0,0);$('mulai').click()};
+for(const k of['tg','bt','hg']){$(k).value=S[k]||'';$(k).oninput=e=>{S[k]=e.target.value;save();hitung();renderProgram()}}
+
+function riwayat(){const L=S.log,c={};L.forEach(x=>c[x.p]=(c[x.p]||0)+1);const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+$('ringkas').textContent=L.length?`${L.filter(x=>x.h==='Berhasil menahan').length} dari ${L.length} berhasil ditahan. Pemicu tersering: ${top}.`:'Belum ada catatan. Catat saat keinginan pertama muncul.';
+$('log').innerHTML=L.slice(-10).reverse().map(x=>`<li>${x.w}: ${x.p}, kuat ${x.i}/10, <span class="${x.h==='Merokok'?'w':''}">${x.h}</span></li>`).join('')}
+$('int').oninput=e=>$('iv').textContent=e.target.value;
+$('simpan').onclick=()=>{S.log.push({w:new Date().toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'}),p:$('pm').value,i:$('int').value,h:$('hs').value});save();riwayat();$('ok').textContent='Tersimpan.'};
+
+let yakin=false;$('hapus').onclick=e=>{if(!yakin){yakin=true;e.target.textContent='Ketuk sekali lagi untuk menghapus';return}try{localStorage.removeItem(K)}catch(_){}S={log:[]};location.hash='';['f','n','tg','bt','hg'].forEach(i=>i==='f'?$(i).reset():$(i).value='');$('hasil').hidden=true;soal(0);$('b3').value='';$('j3').innerHTML='';jadwal();hitung();riwayat();skala();$('v').reset();$('hv').innerHTML='';$('jenisProduk').value='';$('ftndBox').hidden=true;$('psecdBox').hidden=true;renderProgram();yakin=false;e.target.textContent='Hapus semua data'};
+
+const bola=$('bola');let jeda;
+const fase=(t,h)=>{$('fase').innerHTML=t;$('fase').dataset.h=h||''};
+function siklus(){clearTimeout(jeda);fase('⬆️<br>Tarik<br>napas');jeda=setTimeout(()=>fase('⬇️<br>Hembuskan',1),4000)}
+bola.addEventListener('animationstart',siklus);bola.addEventListener('animationiteration',siklus);
+bola.addEventListener('animationend',()=>{clearTimeout(jeda);fase('👏<br>Hebat!')});
+bola.addEventListener('animationcancel',()=>{clearTimeout(jeda);fase('Siap?')});
+$('mulai').onclick=()=>{bola.classList.remove('on');void bola.offsetWidth;bola.classList.add('on');$('aba').textContent='Tarik napas 4 detik, hembuskan 6 detik.'};
+bola.addEventListener('animationend',()=>{bola.classList.remove('on');$('aba').textContent='Selesai. Keinginan merokok biasanya mereda bila ditunda.'});
+if(S.skor!=null)hasil(S.skor);if(S.jenisProduk){$('jenisProduk').value=S.jenisProduk;$('ftndBox').hidden=!(S.jenisProduk==='rokok'||S.jenisProduk==='keduanya');$('psecdBox').hidden=!(S.jenisProduk==='vape'||S.jenisProduk==='keduanya')}if(S.skorV!=null)hasilVape(S.skorV);hitung();const kn=[...document.querySelectorAll('h2')].find(h=>h.textContent.startsWith('Kenali Rokok')).parentNode;kn.classList.add('kenali');
+kn.querySelectorAll('summary').forEach((e,i)=>e.insertAdjacentHTML('afterbegin',`<span aria-hidden="true" style="animation-delay:${i*.18}s">${['🫁','😣','🏡','💪','🔁','🚬','💨','🧭','🗓️','🌱'][i%10]}</span>`));
+// Hindari menampilkan angka keberhasilan universal yang dapat menyesatkan; gunakan pesan edukasi berbasis konteks.
+$('edu').append(kn);$('hari').append($('mo').parentNode);
+['n','jadwal'].forEach((i,x)=>{if(!x)$('isi2').append(document.querySelector('label[for=n]'));$('isi2').append($(i))});
+['b3','j3'].forEach((i,x)=>{if(!x)$('isi3').append(document.querySelector('label[for=b3]'));$('isi3').append($(i))});
+function rencana(){const c=S.cara||'';$('cara').value=c;$('dh').value=S.dh||1;$('ml').value=S.ml||'';$('n').value=S.jam||'';$('b3').value=S.b3||'';jadwal();$('b3').oninput();
+$('isi2').hidden=c!=='2';$('isi3').hidden=c!=='3';$('mulaiw').hidden=c<'2';
+const t=c<'2';$('tg').hidden=!t;document.querySelector('label[for=tg]').hidden=!t;
+$('ket').textContent={'':'Pilih satu cara dulu. Penjelasannya ada di tab Metode.',1:'Tentukan tanggal berhenti di bawah. Mulai hari itu tidak merokok sama sekali.',2:'Isi jam rokok pertama dan tanggal mulai. Tunda 2 jam lebih lama setiap hari.',3:'Isi jumlah rokok dan tanggal mulai. Kurangi tiap tahap sampai nol.'}[c];
+let h=c==='2'?7:c==='3'&&+S.b3>0?new Set([5,4,3,2,1].map(i=>Math.ceil(+S.b3*i/5))).size*(+S.dh||1):0;
+let a='';if(h&&S.ml){const d=new Date(S.ml);d.setUTCDate(d.getUTCDate()+h);S.tg=d.toISOString().slice(0,10);a='Tanggal bebas rokok Anda: '+d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});$('tg').value=S.tg;save();hitung()}
+$('akhir').firstElementChild.textContent=a}
+for(const[i,k]of[['cara','cara'],['dh','dh'],['ml','ml'],['n','jam'],['b3','b3']])$(i).addEventListener('input',e=>{S[k]=e.target.value;if(k==='cara'&&e.target.value>'1'){delete S.tg;$('tg').value='';hitung()}save();rencana()});
+$('hapus').addEventListener('click',()=>rencana());
+['1','2','3'].forEach(c=>{const h=[...document.querySelectorAll('#metode h2')].find(x=>x.textContent.startsWith('Cara '+c));const b=document.createElement('button');b.className='p';b.textContent='Pilih Cara '+c;b.onclick=()=>{$('cara').value=c;$('cara').dispatchEvent(new Event('input'));show('hari');scrollTo(0,0)};h.parentNode.append(b)});
+rencana();
+riwayat();const ruj=[...document.querySelectorAll('h2')].find(h=>h.textContent.startsWith('Rujukan')).parentNode;
+const ed=$('edu');[...ed.children].length;setTimeout(()=>ed.append(ruj));
+
+const pk=document.createElement('section');pk.innerHTML='<h2>Pendampingan 30 Hari</h2><p>Satu langkah kecil setiap hari.</p><button class="p">Buka program</button>';pk.querySelector('button').onclick=()=>{show('program');scrollTo(0,0)};$('lgb').parentNode.after(pk);
+show('beranda');
+</script></body></html>
